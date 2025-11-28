@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Inscripción ANIS GYM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="card__header">
+        <div class="card__brand">
+          <div class="card__logo" aria-hidden="true">GYM</div>
+          <div>
+            <h1>Inscripción ANIS GYM</h1>
+            <p>Formulario completo con validación JavaScript·</p>
+          </div>
+        </div>
+      </header>
+
+      <form id="form-inscripcion" novalidate>
+        <!-- 1. DATOS PERSONALES -->
+        <section class="section">
+          <h2>1. Datos personales</h2>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="nombre">Nombre *</label>
+              <input id="nombre" name="nombre" type="text"
+                     minlength="2" maxlength="40" required
+                     placeholder="Juan" autocomplete="given-name">
+            </div>
+
+            <div class="control">
+              <label for="apellidos">Apellidos *</label>
+              <input id="apellidos" name="apellidos" type="text"
+                     minlength="2" maxlength="80" required
+                     placeholder="Pérez Gómez" autocomplete="family-name">
+            </div>
+
+            <div class="control">
+              <label for="dni">Documento (DNI/NIE/Pasaporte) *</label>
+              <input id="dni" name="dni" type="text"
+                     required
+                     pattern="^[A-Za-z0-9]{5,15}$"
+                     title="Entre 5 y 15 caracteres alfanuméricos"
+                     placeholder="12345678Z">
+              <p class="hint">Solo letras y números, 5–15 caracteres.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="fecha-nac">Fecha de nacimiento *</label>
+              <input id="fecha-nac" name="fecha_nacimiento" type="date" required>
+            </div>
+
+            <div class="control">
+              <label for="sexo">Sexo</label>
+              <select id="sexo" name="sexo">
+                <option value="">— Selecciona —</option>
+                <option value="f">Femenino</option>
+                <option value="m">Masculino</option>
+                <option value="x">Prefiero no decirlo</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="estado-civil">Estado civil</label>
+              <select id="estado-civil" name="estado_civil">
+                <option value="">— Selecciona —</option>
+                <option>Soltero/a</option>
+                <option>Casado/a</option>
+                <option>Pareja de hecho</option>
+                <option>Divorciado/a</option>
+                <option>Viudo/a</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CONTACTO Y DIRECCIÓN -->
+        <section class="section">
+          <h2>2. Contacto y dirección</h2>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="email">Correo electrónico *</label>
+              <input id="email" name="email" type="email"
+                     autocomplete="email" required
+                     placeholder="nombre@correo.com">
+            </div>
+
+            <div class="control">
+              <label for="telefono">Teléfono móvil *</label>
+              <input id="telefono" name="telefono" type="tel"
+                     required
+                     pattern="^[0-9\s+()-]{9,20}$"
+                     title="Solo 0-9, espacio, + ( ) - · 9–20 caracteres"
+                     placeholder="+34 600 123 123" autocomplete="tel">
+            </div>
+
+            <div class="control">
+              <label>Preferencia de contacto</label>
+              <div class="chips">
+                <label class="chip">
+                  <input type="radio" name="contacto_pref" value="email" checked>
+                  Email
+                </label>
+                <label class="chip">
+                  <input type="radio" name="contacto_pref" value="tel">
+                  Teléfono
+                </label>
+                <label class="chip">
+                  <input type="radio" name="contacto_pref" value="whatsapp">
+                  WhatsApp
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="direccion">Dirección *</label>
+              <input id="direccion" name="direccion" type="text"
+                     maxlength="120" required
+                     placeholder="Calle y número" autocomplete="address-line1">
+            </div>
+
+            <div class="control">
+              <label for="ciudad">Ciudad *</label>
+              <input id="ciudad" name="ciudad" type="text"
+                     required placeholder="Madrid" autocomplete="address-level2">
+            </div>
+
+            <div class="control">
+              <label for="cp">Código postal *</label>
+              <input id="cp" name="cp" type="text"
+                     inputmode="numeric"
+                     pattern="^[0-9]{5}$"
+                     title="5 dígitos" required
+                     placeholder="28001">
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SALUD Y OBJETIVOS -->
+        <section class="section">
+          <h2>3. Salud y objetivos</h2>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="altura">Altura (cm) *</label>
+              <input id="altura" name="altura" type="number"
+                     min="120" max="230" step="1" required
+                     placeholder="175">
+            </div>
+
+            <div class="control">
+              <label for="peso">Peso (kg) *</label>
+              <input id="peso" name="peso" type="number"
+                     min="35" max="250" step="0.1" required
+                     placeholder="72.5">
+            </div>
+
+            <div class="control">
+              <label for="nivel">Nivel de actividad actual</label>
+              <select id="nivel" name="nivel">
+                <option value="">— Selecciona —</option>
+                <option>Sedentario</option>
+                <option>Ligero (1–2 días/sem)</option>
+                <option>Moderado (3–4 días/sem)</option>
+                <option>Intenso (5–6 días/sem)</option>
+                <option>Atleta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="control">
+              <label for="objetivos">Objetivos principales *</label>
+              <textarea id="objetivos" name="objetivos"
+                        maxlength="500" required
+                        placeholder="Pérdida de peso, ganar masa muscular, rehabilitación..."></textarea>
+              <p class="hint">Debe contener al menos 3 palabras reales.</p>
+            </div>
+
+            <div class="control" id="condiciones-container">
+              <label>Condiciones médicas conocidas *</label>
+              <div class="chips" role="group" aria-label="Condiciones médicas">
+                <label class="chip"><input type="checkbox" name="condiciones[]" value="cardiaco"> Cardíacas</label>
+                <label class="chip"><input type="checkbox" name="condiciones[]" value="respiratorio"> Respiratorias</label>
+                <label class="chip"><input type="checkbox" name="condiciones[]" value="metabolico"> Metabólicas</label>
+                <label class="chip"><input type="checkbox" name="condiciones[]" value="lesion"> Lesiones recientes</label>
+                <label class="chip"><input type="checkbox" name="condiciones[]" value="ninguna"> Ninguna</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PLAN Y HORARIOS -->
+        <section class="section">
+          <h2>4. Plan y horarios</h2>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="plan">Plan de membresía *</label>
+              <select id="plan" name="plan" required>
+                <option value="">— Selecciona —</option>
+                <option value="mensual">Mensual</option>
+                <option value="trimestral">Trimestral (−5%)</option>
+                <option value="anual">Anual (−12%)</option>
+                <option value="premium">Premium + Clases</option>
+              </select>
+            </div>
+
+            <div class="control plan-card">
+              <h3>Resumen de precios (orientativo)</h3>
+              <div class="plan-card__grid">
+                <div>
+                  <strong>Básico</strong><br>
+                  <span class="price">29€</span>/mes
+                </div>
+                <div>
+                  <strong>Premium</strong><br>
+                  <span class="price">49€</span>/mes
+                </div>
+              </div>
+              <p class="hint">Ideal para ejercicios JS que calculen cuotas según plan y duración.</p>
+            </div>
+
+            <div class="control">
+              <label>Días preferidos</label>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="dias[]" value="lu"> Lu</label>
+                <label class="chip"><input type="checkbox" name="dias[]" value="ma"> Ma</label>
+                <label class="chip"><input type="checkbox" name="dias[]" value="mi"> Mi</label>
+                <label class="chip"><input type="checkbox" name="dias[]" value="ju"> Ju</label>
+                <label class="chip"><input type="checkbox" name="dias[]" value="vi"> Vi</label>
+                <label class="chip"><input type="checkbox" name="dias[]" value="sa"> Sá</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="hora">Franja horaria preferida</label>
+              <select id="hora" name="hora">
+                <option>6:00–9:00</option>
+                <option>9:00–12:00</option>
+                <option>12:00–16:00</option>
+                <option>16:00–19:00</option>
+                <option>19:00–22:00</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="clases">Clases grupales</label>
+              <select id="clases" name="clases" multiple size="4" aria-describedby="clases-help">
+                <option>Spinning</option>
+                <option>CrossFit</option>
+                <option>Yoga</option>
+                <option>Pilates</option>
+                <option>Boxeo</option>
+              </select>
+              <p id="clases-help" class="hint">Mantén Ctrl/⌘ para seleccionar varias.</p>
+            </div>
+
+            <div class="control">
+              <label for="referido">¿Quién te refirió?</label>
+              <input id="referido" name="referido" type="text"
+                     maxlength="30" placeholder="Nombre de amigo o código">
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FACTURACIÓN -->
+        <section class="section">
+          <h2>5. Facturación (datos no sensibles)</h2>
+
+          <div class="grid grid-3">
+            <div class="control">
+              <label for="nif-fac">NIF/NIE para factura</label>
+              <input id="nif-fac" name="nif_factura" type="text"
+                     pattern="^[A-Za-z0-9]{8,15}$"
+                     title="Entre 8 y 15 caracteres alfanuméricos"
+                     placeholder="A1234567Z">
+            </div>
+
+            <div class="control">
+              <label for="dir-fac">Dirección de facturación</label>
+              <input id="dir-fac" name="dir_factura" type="text"
+                     maxlength="120"
+                     placeholder="(si diferente a la postal)">
+            </div>
+
+            <div class="control">
+              <label for="iban">IBAN (4 últimos) *</label>
+              <input id="iban" name="iban_ultimos" type="text"
+                     inputmode="numeric"
+                     pattern="^[0-9]{4}$"
+                     title="Solo 4 dígitos" required
+                     placeholder="1234">
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. CONSENTIMIENTOS -->
+        <section class="section">
+          <h2>6. Consentimientos</h2>
+          <div class="control control--inline">
+            <label><input type="checkbox" name="tos" required> Acepto los términos y condiciones *</label>
+          </div>
+          <div class="control control--inline">
+            <label><input type="checkbox" name="rgpd" required> Autorizo el tratamiento de mis datos (RGPD) *</label>
+          </div>
+          <div class="control control--inline">
+            <label><input type="checkbox" name="promo"> Deseo recibir comunicaciones promocionales</label>
+          </div>
+        </section>
+
+        <!-- ACCIONES -->
+        <section class="section section--footer">
+          <button type="reset" class="btn btn--secondary">Limpiar</button>
+          <button type="submit" class="btn btn--primary" disabled>Enviar solicitud</button>
+        </section>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/formValidation.js"></script>
+</body>
+</html>
